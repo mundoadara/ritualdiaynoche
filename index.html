@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+   name="description"
+   content="Ritual Botánico Día & Noche de Adara Family. Aceites corporales botánicos de Rosa y Lavanda, disponibles juntos o por separado." />
+  <title>Ritual Botánico | Adara Family</title>
+  <style>
+   :root {
+    --wine: #702746;
+    --rose: #b85d70;
+    --lav: #76518a;
+    --cream: #fef2f2; /*#fff8f3;*/
+    --ink: #3c2630;
+    --muted: #78666d;
+    --line: #eedde0;
+   }
+   * {
+    box-sizing: border-box;
+   }
+   html {
+    scroll-behavior: smooth;
+   }
+   body {
+    margin: 0;
+    background: #fffaf7;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+   }
+   a {
+    color: inherit;
+    text-decoration: none;
+   }
+   button {
+    font: inherit;
+    cursor: pointer;
+   }
+   header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fffaf7ed;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+   }
+   .nav {
+    max-width: 1180px;
+    margin: auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+   }
+   .brand {
+    font-family: Georgia, serif;
+    letter-spacing: 0.22em;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+   }
+   .brand small {
+    display: block;
+    text-align: center;
+    font: 10px Arial;
+    letter-spacing: 0.3em;
+   }
+   nav {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: #59454d;
+   }
+   .cart {
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 8px 14px;
+    background: white;
+    color: var(--wine);
+   }
+   .hero {
+    background: linear-gradient(90deg, #fde2ed, #fff7f2 55%, #edd3f7);
+    overflow: hidden;
+   }
+   .hero-inner {
+    max-width: 1180px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.86fr 1.08fr;
+    align-items: center;
+    gap: 77px;
+    padding: 48px 22px;
+   }
+   .kicker {
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: bold;
+   }
+   h1,
+   h2,
+   h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.08;
+   }
+   h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    color: #5b203a;
+    margin: 12px 0;
+   }
+   .script {
+    font-style: italic;
+    color: var(--wine);
+   }
+   .hero p {
+    font-size: 17px;
+    max-width: 450px;
+    color: #634d55;
+   }
+   .hero img {
+    width: 100%;
+    
+    /*border-radius: 63px;*/
+    object-fit: cover;
+    /*-webkit-mask-image: radial-gradient(circle, #000 75%, transparent 85%);
+    mask-image: radial-gradient(circle, #000 65%, transparent 85%);*/
+   -webkit-mask-image:
+  radial-gradient(
+    ellipse 95% 66% at 53% 55%,
+    #000000 0%,
+    rgba(0,0,0,.85) 49%,
+    rgba(0,0,0,0) 71%,
+    transparent 100%
+  );
+   
+   
+   }
+   .btn {
+    display: inline-block;
+    background: var(--wine);
+    color: white;
+    border: 0;
+    border-radius: 30px;
+    padding: 13px 23px;
+    margin-top: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+   }
+   .btn:hover {
+    transform: translateY(-2px);
+    background: #542039;
+   }
+   .btn.secondary {
+    background: white;
+    color: var(--wine);
+    border: 1px solid var(--wine);
+   }
+   .trust {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 1180px;
+    margin: auto;
+    padding: 20px 22px;
+    color: #6d5660;
+    text-align: center;
+    font-size: 13px;
+   }
+   .section {
+    max-width: 1180px;
+    margin: auto;
+    padding: 62px 22px;
+   }
+   .section-head {
+    text-align: center;
+    margin-bottom: 32px;
+   }
+   .section-head h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--wine);
+    margin: 8px 0;
+   }
+   .section-head p {
+    color: var(--muted);
+    margin: 0;
+   }
+   .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+   }
+   .card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px #5d28300c;
+    display: flex;
+    flex-direction: column;
+   }
+   .card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background: #f8e9e8;
+   }
+   .card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+   }
+   .card h3 {
+    font-size: 25px;
+    color: var(--wine);
+    margin: 0 0 5px;
+   }
+   .card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 6px 0 12px;
+   }
+   .price {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--wine);
+    margin: 6px 0;
+   }
+   .old {
+    font-size: 13px;
+    color: #99868c;
+    text-decoration: line-through;
+    margin-left: 6px;
+   }
+   .card .btn {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+   }
+   .tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #f8e5eb;
+    color: var(--wine);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+   }
+   .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+   }
+   .feature {
+    border-radius: 22px;
+    overflow: hidden;
+    display: grid;
+    /*grid-template-columns: 1fr 1fr;*/
+    min-height: 290px;
+    background: #f9e8e8;
+   }
+   .feature.lav {
+    background: #f0e7f3;
+   }
+   .feature img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+   }
+   .feature-copy {
+    padding: 26px;
+    align-self: center;
+   }
+   .feature-copy h3 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    color: var(--wine);
+   }
+   .lav .feature-copy h3 {
+    color: var(--lav);
+   }
+   .feature-copy ul {
+    padding-left: 18px;
+    color: #654f58;
+    font-size: 14px;
+   }
+   .how {
+    background: #fff1ed;
+    border-radius: 24px;
+    padding: 28px;
+    margin-top: 26px;
+   }
+   .how h2 {
+    text-align: center;
+    color: var(--wine);
+    font-size: 34px;
+    margin: 0 0 20px;
+   }
+   .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    text-align: center;
+   }
+   .step strong {
+    display: block;
+    color: var(--wine);
+    margin-bottom: 5px;
+   }
+   .story {
+    background: linear-gradient(110deg, #f7e4e5, #f6edf6);
+    text-align: center;
+    padding: 55px 22px;
+   }
+   .story h2 {
+    font-size: 38px;
+    color: var(--wine);
+    margin: 0 0 10px;
+   }
+   .story p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #6c5660;
+   }
+   footer {
+    background: #51243b;
+    color: #fff4f5;
+    padding: 35px 22px;
+    text-align: center;
+   }
+   footer .brand {
+    color: white;
+   }
+   footer p {
+    font-size: 13px;
+    color: #ead6de;
+   }
+   .cart-panel {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px #32132126;
+    padding: 15px 18px;
+    max-width: 330px;
+    display: none;
+   }
+   .cart-panel.show {
+    display: block;
+   }
+   .cart-panel strong {
+    color: var(--wine);
+   }
+   .cart-panel button {
+    margin: 8px 5px 0 0;
+   }
+   .notice {
+    font-size: 12px;
+    color: #8a747c;
+    margin-top: 12px;
+   }
+   @media (max-width: 800px) {
+   body {
+   outline: 5px solid red !important;
+   }
+    nav {
+     display: none;
+    }
+    .hero-inner {
+     grid-template-columns: 1fr;
+     padding-top: 35px;
+    }
+    .hero-image {
+    width: 47%;
+    width: 60%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    position: relative;
+    margin: 20px auto 0;
+    transform: none;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 90%,
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 90%,
+      transparent 100%
+    );
+    
+    }
+    .trust {
+     grid-template-columns: repeat(2, 1fr);
+    }
+    .products {
+     grid-template-columns: 1fr;
+    }
+    .card img {
+     height: 300px;
+    }
+    .feature-grid {
+     grid-template-columns: 1fr;
+    }
+    .feature {
+     min-height: 240px;
+    }
+    .steps {
+     grid-template-columns: 1fr;
+    }
+    .section {
+     padding: 44px 16px;
+    }
+   }
+   @media (max-width: 480px) {
+    .feature {
+     grid-template-columns: 1fr;
+    }
+    .feature img {
+     height: 220px;
+    }
+    .hero-inner {
+     padding-left: 17px;
+     padding-right: 17px;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="nav">
+    <a class="brand" href="#">ADARA FAMILY<small>BOTÁNICA · CUIDADO CONSCIENTE</small></a>
+    <nav>
+     <a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#ritual">Ritual Día & Noche</a
+     ><a href="#esencia">Nuestra esencia</a>
+    </nav>
+    <a class="cart" href="#productos">Mi selección <span id="cart-count">0</span></a>
+   </div>
+  </header>
+
+  <main>
+   <section class="hero" id="inicio">
+    <div class="hero-inner">
+     <div>
+      <div class="kicker">Nueva colección botánica</div>
+      <h1>Ritual <span class="script">Día & Noche</span></h1>
+      <p>
+       Dos aceites corporales inspirados en la naturaleza para nutrir tu piel, disfrutar sus aromas y regalarte un
+       momento para ti.
+      </p>
+      <a class="btn" href="#productos">Descubre la colección ↓</a>
+     </div>
+     <img src="Images/Portada.webp" alt="Dúo de aceites corporales Rosa Botánica y Lavanda Botánica" />
+    </div>
+   </section>
+
+   <div class="trust">
+    <div>♡ Cuidado para tu piel</div>
+    <div>✧ Elaboración artesanal</div>
+    <div>❀ Inspiración botánica</div>
+    <div>♡ Hecho con dedicación</div>
+   </div>
+
+   <section class="section" id="productos">
+    <div class="section-head">
+     <div class="kicker">Encuentra tu momento</div>
+     <h2>Elige tu ritual</h2>
+     <p>Compra el dúo completo o el aceite que más conecte contigo.</p>
+    </div>
+    <div class="products">
+     <article class="card">
+      <img src="Images/Portada.webp" alt="Dúo Ritual Botánico Día y Noche" />
+      <div class="card-content">
+       <span class="tag">EDICIÓN ESPECIAL · MÁS ELEGIDO</span>
+       <h3>Dúo Ritual Botánico</h3>
+       <p>Rosa Botánica 30 ml + Lavanda Botánica 30 ml. Un ritual para acompañarte de la mañana a la noche.</p>
+       <div class="price">$64.900 COP</div>
+       <button class="btn" onclick="addToCart('Dúo Ritual Botánico',64900)">Reservar el dúo</button>
+      </div>
+     </article>
+     <article class="card">
+      <img src="Images/Aceite_de_Rosa.webp" alt="Aceite corporal Rosa Botánica de 30 ml" />
+      <div class="card-content">
+       <span class="tag">RITUAL DE DÍA</span>
+       <h3>Rosa Botánica</h3>
+       <p>Aceite corporal de 30 ml. Nutre, suaviza y aporta una apariencia luminosa a la piel.</p>
+       <div class="price">$34.900 COP</div>
+       <button class="btn" onclick="addToCart('Rosa Botánica 30 ml',34900)">Reservar Rosa Botánica</button>
+      </div>
+     </article>
+     <article class="card">
+      <img src="Images/Aceite_de_Lavanda.webp" alt="Aceite corporal Lavanda Botánica de 30 ml" />
+      <div class="card-content">
+       <span class="tag">RITUAL DE NOCHE</span>
+       <h3>Lavanda Botánica</h3>
+       <p>Aceite corporal de 30 ml. Nutre y suaviza la piel con el delicado aroma de la lavanda.</p>
+       <div class="price">$34.900 COP</div>
+       <button class="btn" onclick="addToCart('Lavanda Botánica 30 ml',34900)">Reservar Lavanda Botánica</button>
+      </div>
+     </article>
+    </div>
+    <p class="notice">
+     Precios individuales sugeridos para esta maqueta: $34.900 COP cada uno. El dúo se muestra a $64.900 COP. Confirma
+     los precios finales antes de publicar.
+    </p>
+   </section>
+
+   <section class="section" id="ritual">
+    <div class="section-head">
+     <div class="kicker">Dos esencias, dos momentos</div>
+     <h2>Conoce cada botánico</h2>
+    </div>
+    <div class="feature-grid">
+     <div class="feature">
+      <img src="Images/Beneficios_aceite_rosa.webp" alt="Rosa Botánica y sus beneficios" />
+      <div class="feature-copy">
+       <h3>Rosa Botánica</h3>
+       <p><b>Tu ritual de luminosidad.</b></p>
+       <ul>
+        <li>Nutrientes que ayudan a suavizar la piel.</li>
+        <li>Aporta un aspecto luminoso.</li>
+        <li>Ideal para tu rutina de mañana o después del baño.</li>
+       </ul>
+      </div>
+     </div>
+     <div class="feature lav">
+      <img src="Images/Beneficios_aceite_lavanda.webp" alt="Lavanda Botánica" />
+      <div class="feature-copy">
+       <h3>Lavanda Botánica</h3>
+       <p><b>Tu ritual de calma.</b></p>
+       <ul>
+        <li>Ayuda a mantener la piel suave.</li>
+        <li>Aroma floral para un momento de bienestar.</li>
+        <li>Ideal para tu rutina nocturna o un masaje relajante.</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+    <div class="how">
+     <h2>¿Cómo incorporarlos?</h2>
+     <div class="steps">
+      <div class="step"><strong>1 · Aplica</strong>Coloca unas gotas sobre la piel limpia y ligeramente húmeda.</div>
+      <div class="step"><strong>2 · Masajea</strong>Distribuye con movimientos suaves y circulares.</div>
+      <div class="step"><strong>3 · Disfruta</strong>Deja que el aceite se absorba antes de vestirte.</div>
+     </div>
+    </div>
+   </section>
+
+   <section class="story" id="esencia">
+    <div class="kicker">Adara Family</div>
+    <h2>Naturaleza en tu ritual cotidiano</h2>
+    <p>
+     Creemos en los pequeños momentos de cuidado: texturas agradables, ingredientes de origen botánico y aromas que
+     hacen especial tu rutina. Elige Rosa Botánica, Lavanda Botánica o disfruta las dos en un mismo ritual.
+    </p>
+    <a class="btn" href="#productos">Quiero elegir el mío</a>
+   </section>
+  </main>
+  <footer>
+   <div class="brand">ADARA FAMILY</div>
+   <p>Rituales botánicos para acompañar tu cuidado personal.</p>
+   <p>Pedidos y disponibilidad sujetos a confirmación. Uso externo.</p>
+  </footer>
+
+  <div class="cart-panel" id="cart-panel">
+   <strong>Tu selección</strong>
+   <div id="cart-items"></div>
+   <div id="cart-total"></div>
+   <button class="btn" onclick="checkout()">Continuar por WhatsApp</button
+   ><button class="btn secondary" onclick="clearCart()">Vaciar</button>
+   <p class="notice">
+    Antes de publicar, reemplaza el número de WhatsApp en el código por el número de pedidos de Adara Family.
+   </p>
+  </div>
+  <script>
+   const cart = [];
+   const WHATSAPP_NUMBER = "573166709098"; // Reemplaza por el número de WhatsApp de pedidos, con indicativo de país.
+   function addToCart(name, price) {
+    cart.push({ name, price });
+    renderCart();
+   }
+   function renderCart() {
+    document.getElementById("cart-count").textContent = cart.length;
+    document.getElementById("cart-panel").classList.toggle("show", cart.length > 0);
+    document.getElementById("cart-items").innerHTML = cart
+     .map((x) => `<div>${x.name} — $${x.price.toLocaleString("es-CO")}</div>`)
+     .join("");
+    const total = cart.reduce((s, x) => s + x.price, 0);
+    document.getElementById("cart-total").innerHTML = "<b>Total: $" + total.toLocaleString("es-CO") + " COP</b>";
+   }
+   function clearCart() {
+    cart.length = 0;
+    renderCart();
+   }
+   function checkout() {
+    if (!cart.length) return;
+    const total = cart.reduce((s, x) => s + x.price, 0);
+    const lines = cart.map((x) => `• ${x.name}: $${x.price.toLocaleString("es-CO")} COP`).join("%0A");
+    const msg = `Hola, Adara Family. Quiero reservar:%0A${lines}%0A%0ATotal: $${total.toLocaleString("es-CO")} COP.%0A¿Me confirman disponibilidad y entrega?`;
+    if (WHATSAPP_NUMBER.includes("X")) {
+     alert("Configura primero el número de WhatsApp de Adara Family en el código del sitio.");
+     return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+   }
+  </script>
+ </body>
+</html>
